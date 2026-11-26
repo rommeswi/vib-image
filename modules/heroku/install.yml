@@ -1,5 +1,9 @@
 name: heroku-install
 type: shell
 commands:
-- npm install -g --prefix /usr heroku
+# npm 12 skips dependency install scripts unless they are listed here.
+- npm install -g --prefix /usr --allow-scripts=ssh2,yarn,protobufjs,cpu-features heroku
+- heroku --version
+# The check above leaves caches in the build user's home.
+- rm -rf /root/.cache/heroku /root/.cache/node-gyp /root/.local/share/@oclif
 - npm cache clean --force

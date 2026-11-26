@@ -55,6 +55,14 @@ install`. `includes.container/` files follow the same rule — put them under
 `Dockerfile.orbstack` is exempt: it builds a plain Ubuntu container that ABRoot never
 touches.
 
+## npm Install Scripts
+
+npm 12, which the Debian unstable base ships, does not run a dependency's install scripts
+unless they are named in `--allow-scripts`. It only warns and exits 0, so a broken install
+still passes the build. For every `npm install -g`, list the packages whose scripts must run,
+and follow the install with a `<command> --version` check. When the build log reports
+blocked install scripts, review them before adding them to the list.
+
 ## Live System Constraints
 
 The deployed Vanilla OS instance running this repository is **immutable** (managed by ABRoot). The root filesystem is read-only on the live system. Do not attempt to directly modify files under `/usr`, `/etc`, or other system paths on the running OS — those operations will fail or have no lasting effect. All changes must go through the vib image repository and take effect after the next image build and `abroot upgrade`.
