@@ -38,6 +38,7 @@ stages:
       - linux-headers-amd64
       - gh
       - glab
+      - libsecret-tools # secret-tool CLI for gnome-keyring (glab tokens)
 
   - name: shell-config
     type: includes
